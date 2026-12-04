@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tải Ảnh Một Chạm</title>
+    <link rel="stylesheet" href="./src/popup/popup.css" />
+  </head>
+  <body>
+    <div class="popup-container">
+      <!-- Header -->
+      <header class="popup-header">
+        <h1 class="popup-title">TẢI ẢNH MỘT CHẠM</h1>
+      </header>
+
+      <!-- Main Controls -->
+      <main class="popup-main">
+        <!-- Capture Mode Switch Row -->
+        <div class="control-row highlight-box">
+          <span class="control-label font-bold">Tải ảnh bằng Alt + Click</span>
+          <button
+            id="capture-mode-toggle"
+            class="toggle-btn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            title="Bật/Tắt tiện ích"
+          >
+            <span class="toggle-indicator"></span>
+            <span id="capture-mode-text" class="toggle-text">TẮT</span>
+          </button>
+        </div>
+        <div class="msg-text font-italic" style="margin-top: -6px; margin-bottom: 8px; font-size: 11px; color: var(--text-muted, #666);">
+          Giữ Alt và click vào ảnh để tải. Nhấn Alt + Shift + S để chụp vùng màn hình.
+        </div>
+
+        <!-- Project Selection & Creation -->
+        <div class="control-group">
+          <label for="project-select" class="control-label">Dự án</label>
+          <div class="project-row">
+            <select id="project-select" class="select-input" aria-label="Chọn dự án">
+              <option value="">(Chưa có dự án)</option>
+            </select>
+            <button id="btn-show-new-project" class="btn btn-secondary" type="button" title="Tạo thư mục dự án mới">
+              + Dự án mới
+            </button>
+          </div>
+
+          <button id="btn-delete-project" class="btn btn-danger" type="button" disabled>Xoá dự án</button>
+          <div id="delete-project-confirm" class="inline-form hidden">
+            <p id="delete-project-question" class="msg-text"></p>
+            <p class="msg-text">Chỉ xoá dự án trong tiện ích. Ảnh đã tải vẫn được giữ trên máy.</p>
+            <div class="form-row">
+              <button id="btn-confirm-delete-project" class="btn btn-danger" type="button">Xác nhận xoá</button>
+              <button id="btn-cancel-delete-project" class="btn btn-secondary" type="button">Huỷ</button>
+            </div>
+          </div>
+          <div id="project-action-msg" class="msg-text hidden" role="status"></div>
+
+          <!-- Inline New Project Form -->
+          <div id="new-project-form" class="inline-form hidden">
+            <div class="form-row">
+              <input
+                id="new-project-name"
+                type="text"
+                class="text-input"
+                placeholder="Tên dự án (ví dụ: XM025)"
+                maxlength="50"
+                autocomplete="off"
+              />
+              <button id="btn-create-project" class="btn btn-primary" type="button">Tạo dự án</button>
+              <button id="btn-cancel-project" class="btn btn-icon" type="button" title="Hủy">✕</button>
+            </div>
+            <div id="project-error-msg" class="msg-text error-text hidden"></div>
+          </div>
+        </div>
+
+        <!-- Next Sequence Counter -->
+        <div class="control-group">
+          <label for="next-counter-input" class="control-label">Số tiếp theo</label>
+          <div class="counter-row">
+            <input
+              id="next-counter-input"
+              type="number"
+              class="text-input number-input"
+              min="1"
+              max="999999"
+              step="1"
+              value="1"
+              disabled
+            />
+            <button id="btn-save-counter" class="btn btn-secondary hidden" type="button">Lưu</button>
+            <button id="btn-reset-counter" class="btn btn-secondary" type="button" title="Đặt số thứ tự ảnh tiếp theo về 1" disabled>Reset STT về 1</button>
+          </div>
+          <div id="counter-msg" class="msg-text hidden"></div>
+        </div>
+
+        <!-- Expandable Advanced Settings -->
+        <details id="advanced-settings-details" class="settings-accordion">
+          <summary id="advanced-settings-summary" class="settings-summary">▸ Cài đặt nâng cao</summary>
+          <div class="settings-content">
+            <!-- Naming Mode -->
+            <div class="setting-item-stack">
+              <label for="naming-mode-select" class="setting-label">Cách đặt tên</label>
+              <select id="naming-mode-select" class="select-input select-sm">
+                <option value="sequential">Theo số thứ tự (001.jpg)</option>
+                <option value="project-sequential">Dự án + số thứ tự (XM025-001.jpg)</option>
+                <option value="original">Giữ tên gốc</option>
+              </select>
+            </div>
+
+            <!-- Checkbox Settings -->
+            <div class="checkbox-group">
+              <label class="checkbox-row">
+                <input id="setting-highest-res" type="checkbox" />
+                <span>Ưu tiên ảnh chất lượng cao nhất</span>
+              </label>
+
+              <label class="checkbox-row">
+                <input id="setting-prevent-duplicates" type="checkbox" />
+                <span>Chống tải trùng</span>
+              </label>
+
+              <label class="checkbox-row">
+                <input id="setting-css-bg" type="checkbox" />
+                <span>Cho phép ảnh nền CSS</span>
+              </label>
+
+              <label class="checkbox-row">
+                <input id="setting-hover-highlight" type="checkbox" />
+                <span>Hiện viền khi rê chuột</span>
+              </label>
+
+              <label class="checkbox-row">
+                <input id="setting-toast-notifications" type="checkbox" />
+                <span>Hiện thông báo</span>
+              </label>
+            </div>
+            <div id="settings-msg" class="msg-text error-text hidden"></div>
+          </div>
+        </details>
+      </main>
+
+      <!-- Footer / Shortcut Hint -->
+      <footer class="popup-footer" style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; padding: 8px 16px; border-top: 1px solid var(--border-color, #e0e0e0); background: var(--bg-surface, #f9f9f9);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Tải ảnh chất lượng cao:</span>
+          <span class="shortcut-hint"><kbd>Alt</kbd> + <kbd>Click</kbd></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Chụp toàn bộ vùng đang xem:</span>
+          <span class="shortcut-hint" data-command="capture-project-screenshot">Đang kiểm tra…</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Quét vùng chọn chụp màn hình:</span>
+          <span class="shortcut-hint" data-command="capture-region-screenshot">Đang kiểm tra…</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Bật/Tắt tiện ích:</span>
+          <span class="shortcut-hint" data-command="toggle-capture-mode">Đang kiểm tra…</span>
+        </div>
+        <p id="shortcut-status" class="msg-text" role="status"></p>
+        <button id="configure-shortcuts" type="button">Cài đặt phím tắt trong Chrome</button>
+        <p id="page-status" class="msg-text" role="status"></p>
+      </footer>
+    </div>
+    <script type="module" src="./src/popup/popup.ts"></script>
+  </body>
+</html>

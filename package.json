@@ -1,0 +1,19 @@
+{
+  "name": "one-click-image-grabber",
+  "version": "1.7.3",
+  "private": true,
+  "description": "Chrome Extension to download webpage images with one click into organized project folders.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.308",
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

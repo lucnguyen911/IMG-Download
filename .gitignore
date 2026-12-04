@@ -1,0 +1,12 @@
+node_modules
+dist
+.test-dist
+.DS_Store
+*.log
+
+/OneClickImageGrabber_v*/
+/OneClickImageGrabber_v*.zip
+/.temp*/
+/.env*
+*.pem
+*.key
